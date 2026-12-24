@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自分と向き合う一日</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1813);--ink:light-dark(#1f2a24,#e8efe8);--sub:light-dark(#55625a,#a9b8ae);--line:light-dark(#d5ddd7,#2c3d34);--deep:#004d29;--go:light-dark(#00703c,#9fd07a);--goink:light-dark(#fff,#0d1813);--soft:light-dark(#eef5e6,#16271e);--sun:light-dark(#d9480f,#ff9d66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:10px}
+header b{font-weight:900}
+nav{display:flex;gap:2px;margin-inline:-10px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--sub);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--go)}
+#st{font-size:13px;color:var(--sub)}#st.bad{color:var(--sun);font-weight:700}
+.sky{display:block;width:100%;height:clamp(130px,22vh,210px)}
+.sky *{transition:cx .6s,cy .6s,fill .6s}
+h1{font-size:clamp(25px,4.4vw,38px);line-height:1.35;font-weight:900;margin:0 0 12px;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:21px;font-weight:900;line-height:1.4;margin:0 0 8px}
+p{margin:0 0 12px;max-width:40em}.sub{color:var(--sub);font-size:15px}
+main{padding-block:22px 72px;container-type:inline-size}
+.ph{display:flex;gap:6px;margin-bottom:22px}
+.ph button{flex:1;padding:6px 2px;border:0;border-bottom:4px solid var(--line);background:none;border-radius:0;color:var(--sub);line-height:1.35}
+.ph button small{display:block;font-size:13px;font-weight:400}
+.ph button[aria-current]{border-color:var(--go);color:var(--ink)}
+.q{display:grid;gap:22px 48px}
+@media(min-width:900px){.q{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+label,.lb{display:block;font-weight:700;margin-bottom:4px}
+.fd{margin-bottom:18px}
+textarea,input[type=text],input[type=time],select{width:100%;font:600 18px/1.75 "Klee One","Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{field-sizing:content;min-height:112px;resize:vertical}textarea.big{min-height:220px}
+input,select{min-height:48px}
+:focus-visible{outline:3px solid var(--go);outline-offset:1px}
+h1:focus{outline:0}
+button{font:700 16px/1.4 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;min-height:44px;padding:9px 18px;border-radius:6px;border:1.5px solid var(--go);background:none;color:var(--go);cursor:pointer}
+button.p{background:var(--go);color:var(--goink)}button.t{border-color:transparent;padding-inline:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pre{display:flex;align-items:center;gap:8px}.pre span{flex:none;font-weight:700}
+.me{background:var(--soft);padding:14px 16px;border-radius:6px;margin-bottom:18px;font:600 19px/1.6 "Klee One",sans-serif}
+.flip{background:var(--soft);border-radius:6px;padding:12px 16px;margin-bottom:8px;font:600 17px/1.6 "Klee One",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.flip b{display:block;font:700 15px/1.6 "Zen Kaku Gothic New",sans-serif}
+.flip small,.me small{display:block;font:400 14px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) 118px;gap:8px;align-items:center;margin-bottom:10px}
+.task>span{font-weight:900;width:44px;text-align:center}
+.task textarea{min-height:52px;resize:none}@media(max-width:600px){.task{grid-template-columns:auto minmax(0,1fr);margin-bottom:18px}.task input[type=time]{grid-column:2;width:140px}}
+input[type=checkbox]{appearance:none;width:44px;height:44px;margin:0;border:2px solid var(--go);border-radius:6px;cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--go)}input[type=checkbox]:checked::after{content:"";width:10px;height:20px;border:solid var(--goink);border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg)}
+.did{text-decoration:line-through;opacity:.65}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:700}summary small{color:var(--sub);font-size:14px;margin-right:8px}
+details>div{padding-bottom:16px}
+.pick{display:flex;gap:10px;align-items:center;min-height:52px;border-top:1px solid var(--line);cursor:pointer;font-weight:400;margin:0;padding:4px 0}.pick input{flex:none}
+section{padding-block:26px;border-top:1px solid var(--line)}section:first-child{border:0;padding-top:0}
+.deed{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line)}
+.hand{font:600 18px/1.75 "Klee One",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.n{font-size:46px;font-weight:900;line-height:1;color:var(--go)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:64px;margin-top:12px}
+.days i{display:block;background:var(--go);min-height:4px;border-radius:2px 2px 0 0}.days i.z{background:var(--line)}
+.map{display:grid;gap:0;margin-inline:calc(50% - 50cqw);width:100cqw}
+.map>div{padding:26px max(16px,calc((100cqw - 1080px)/2 + 4vw))}
+.map .id{background:var(--deep);color:#fff}.map .id .hand{font-size:clamp(24px,4.6vw,40px);line-height:1.5}
+.map .two{padding:0;display:grid}.map .two>div{padding:26px max(16px,4vw)}
+.lose{background:#26302b;color:#f1f4f1}.win{background:#ffd95e;color:#1f2a24}
+.map button{border-color:currentColor;color:inherit;min-height:44px;padding:6px 14px;margin-top:12px}
+.map h2 small{font-size:14px;font-weight:400;display:block;opacity:.85}
+.steps{display:grid;gap:22px 32px}
+@media(min-width:760px){.map .two{grid-template-columns:1fr 1fr}.map .two>.lose{padding-left:max(16px,calc((100cqw - 1080px)/2 + 4vw))}.map .two>.win{padding-right:max(16px,calc((100cqw - 1080px)/2 + 4vw))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rule{background:var(--soft)}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;max-width:440px;background:#1f2a24;color:#fff;border-radius:6px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:9}#toast[hidden]{display:none}#toast button{color:#ffd95e;border:0}
+footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:14px;color:var(--sub)}footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><div><b>自分と向き合う一日</b> <span id="st" role="status"></span></div>
+<nav aria-label="画面"><a href="#write">書く</a><a href="#today">今日</a><a href="#map">設計図</a><a href="#log">記録</a></nav></div></header>
+<svg class="sky" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect id="k0" width="1200" height="220"/><g id="stars" fill="#fff"><circle cx="350" cy="40" r="2.5"/><circle cx="470" cy="84" r="2"/><circle cx="610" cy="30" r="3"/><circle cx="720" cy="92" r="2"/><circle cx="820" cy="26" r="2"/><circle cx="420" cy="112" r="2"/></g><circle id="sun" r="34"/><path id="k1" d="M0 158Q180 134 400 146T800 126T1200 150V220H0Z"/><path id="k2" d="M0 186Q240 116 520 172T1200 150V220H0Z"/><path id="k3" d="M0 204Q400 164 760 196T1200 190V220H0Z"/><g id="tree"><path d="M786 196V150" stroke="#3b2a1c" stroke-width="7"/><ellipse id="k4" cx="786" cy="130" rx="30" ry="36"/></g></svg>
+<main><div class="w" id="m"></div></main>
+<div id="toast" role="status" hidden><span></span><button type="button">もとに戻す</button></div>
+<footer><div class="w">書いた言葉は、いま使っているこの端末の、このブラウザの中だけに残ります。会社にも、ほかの人にも送られません。いつも同じ端末の同じブラウザで開いてください。LINEなどのアプリの中で開いた画面とSafariやChromeとでは、言葉は引きつがれません。Safariでは、7日ほど開かないと言葉が消えることがあります。履歴やサイトのデータを消したときも消えます。書いた日は「記録」の画面の「ファイルに残す」で写しを取ってください。<br>もとにした動画：<a href="https://youtu.be/SNN5ZkmzMnI">Ryuの自己管理室「1日で人生が激変するアンチビジョン【Dan Koe】」</a>（問いは、動画の流れに沿って言いかえています）</div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 日付は朝4時で切りかわる（夜ふかしして書いても、その日の分になる）
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=(n=0)=>{const d=new Date(Date.now()-4*36e5);d.setDate(d.getDate()+n);return ymd(d)};
+const jp=s=>{const [y,m,d]=s.split('-').map(Number);return `${m}月${d}日（${'日月火水木金土'[new Date(y,m-1,d).getDay()]}）`};
+
+/* ---- 問い ---- */
+const HOUR=[['11:00','やるべきことから、逃げていないか。逃げているなら、何を避けている？'],['13:30','この2時間の動きを録画で見た人は、私をどんな人生を望む人だと思う？'],['15:15','いま向かっているのは、いちばん嫌な人生と、いちばんいい人生の、どちら？'],['17:00','大事じゃないふりをしている、いちばん大事なことは？'],['19:30','今日、本当の望みでなく、自分を守るためにしたことは？'],['21:00','今日いちばん生きていると感じた瞬間は？ いちばん死んでいた瞬間は？']];
+const TUE=['朝、どこで目が覚める？ 体の調子は？','隣にはだれがいる？','9時から18時まで、何をしている？','夜10時、どんな気持ちでいる？'].map((l,i)=>['t'+i,l]);
+const Q=[
+{id:'a1',p:0,t:'もう慣れてしまった、小さな我慢は何ですか？',h:'今すぐ逃げ出したいほどの悩みでなくて大丈夫。毎日、少しずつ飲みこんでいることを書きます。',e:'夕飯のとき、仕事のことを考えていて家族の話を聞いていない',f:[['v','',1]]},
+{id:'a2',p:0,t:'この1年、口では言うのに変えていないことを3つ',h:'「忙しい」と言いながら予定の入れ方は同じ、のような組み合わせを探します。',e:'早く寝たいと言いながら、寝る前にスマホを開いている',f:[['v1','1つめ'],['v2','2つめ'],['v3','3つめ']]},
+{id:'a3',p:0,t:'行動だけを見た人は、あなたが何を望んでいると思うでしょう？',h:'言葉はいったん脇に置きます。自分を責めるためでなく、言葉と行動のずれに気づくための問いです。',e:'予定表だけを見た人は、「人の頼みを断らないこと」が望みだと思う',f:[['v','',1]]},
+{id:'a4',p:0,t:'尊敬する人に、まだ打ち明けられない今の現実は？',h:'だれにも見せない場所です。つらくなったら止めて、飛ばしてかまいません。',e:'本当は、まだやれるのに本気を出していない',f:[['v','',1]]},
+{id:'a5',p:0,t:'今の毎日を5年続けたら、何でもない火曜日はどんな一日ですか？',h:'特別な日でなく、ただの火曜日。目に浮かぶまで細かく書くほど、あとの問いが効きます。',f:TUE},
+{id:'a6',p:0,t:'変わるために、手放す思い込みは何ですか？',h:'変わるのはこわい。では、変わらないまま5年後の火曜日が来るのは、どうでしょう。',e:'自分は飽きっぽい／手放すと「変わったね」と言われそう',f:[['v','自分は、どんな人間だと思いこんでいる？'],['w','それを手放したら、何がこわい？']]},
+{id:'a7',p:0,t:'3年後、心からいいなと思える火曜日はどんな一日ですか？',h:'お金・時間・能力の心配は、この1問だけ全部はずします。思いつかなければ、いやな方の逆を書けば大丈夫。映像が見えるまで書きます。',flip:['a5','このまま行った5年後'],f:TUE},
+{id:'a8',p:0,t:'その一日を生きているのは、どんな人ですか？',h:'「私は◯◯な人間だ」の形で、1つに決めます。ここが今日の芯です。',e:'自分との約束を守る／大切な人に時間を使う',flip:['a6','手放す思いこみ'],f:[['v','',0,'me']]},
+{id:'a9',p:0,t:'その人なら、今週何をしますか？',h:'来月からでなく、今週。何時に寝る、だれに連絡する、どんな一歩を出す、まで書きます。',me:1,f:[['v','',1]]},
+{id:'b1',p:1,t:'今日一日、その人のふりをして過ごす',h:'いつかなるのではなく、今日まねをします。昼は何を選ぶか、頼まれたら何と答えるか。',me:1,f:[['v','この人なら、今日どこをいつもと変える？']],x:'hour'},
+{id:'c1',p:2,t:'今日をふり返って、変われずにいた本当の理由は？',h:'まわりの事情より、もう一段奥へ。',f:[['v','本当の理由'],['w','私を止めていた、本当の敵は？']]},
+{id:'c2',p:2,t:'こんな人生には、絶対にしない',h:'朝に書いた5年後の火曜日を、1文にします。',ref:'a5',f:[['v','1文で']]},
+{id:'c3',p:2,t:'こんな人生を、つくっていく',h:'3年後の火曜日を、1文にします。',ref:'a7',flip:['c2','絶対にしない人生'],f:[['v','1文で']]},
+{id:'c4',p:2,t:'今日、できたことは？',h:'小さくて大丈夫。1つ書くたびに「私はこういう人間だ」の証拠が1つ増えます。',me:1,f:[],x:'deed'},
+{id:'d1',p:3,t:'1年後、何がかなっていたいですか？',h:'つくりたい人生に近づいたと分かる、1つの出来事にします。',ref:'c3',f:[['v','1年の目標']]},
+{id:'d2',p:3,t:'そのために今月、何をしますか？',h:'1年の目標を、今月たおす1つの山に分けます。',ref:'d1',f:[['a','学ぶこと'],['b','身につけること'],['c','やること']]},
+{id:'d3',p:3,t:'目標のためでも、犠牲にしないものは？',h:'かなっても、大事なものをなくしたら意味がありません。先に決めておきます。',e:'家族との夕飯、7時間の睡眠',f:[['v','守るもの']]},
+{id:'d4',p:3,t:'明日、時間を決めてやる3つ',h:'今月の山に近づく用事を3つまで。時間も決めます。明日は「今日」の画面に出てきます。',ref:'d2',f:[],x:'task'}];
+const P=['朝','昼','夜','明日から'];
+
+/* ---- 保存：書いた瞬間に手元へ、少しおいてアカウントへ。項目ごとに新しい方を残す ---- */
+const LS='jibun.v1';let S={},uid=null,col=null,synced=false,touched=false,step=0,view='';
+const dirty=new Set(),busy=new Set();let tm;
+try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S=j.S||{};uid=j.uid||null}}catch{}
+const sync=()=>{try{const o=JSON.parse(localStorage.getItem(LS)||'null')?.S||{};for(const d in o){const L=S[d]??={};for(const f in o[d])if(!L[f]||o[d][f].at>L[f].at)L[f]=o[d][f]}wipe()}catch{}};
+const local=()=>{sync();try{localStorage.setItem(LS,JSON.stringify({uid,S}));return true}catch{return false}};
+const get=(d,f)=>S[d]?.[f]?.v;
+const say=(t,bad)=>{const e=$('#st');e.textContent=t;e.className=bad?'bad':''};
+function put(d,f,v){touched=true;(S[d]??={})[f]={v,at:Math.max(Date.now(),(S[d][f]?.at||0)+1)};dirty.add(d);const ok=local();
+  if(col)say('書いています');else if(waiting)say('保存先につないでいます');else say(ok?'この端末に保存しました':'保存できていません。「記録」の画面から写しを取ってください',!ok);
+  clearTimeout(tm);tm=setTimeout(flush,900)}
+async function flush(){if(!col||!synced)return;
+  await Promise.all([...dirty].filter(d=>!busy.has(d)).map(async d=>{dirty.delete(d);busy.add(d);
+    try{await col.doc(d).set({f:JSON.parse(JSON.stringify(S[d]))});busy.delete(d)}
+    catch(e){busy.delete(d);dirty.add(d);say('まだアカウントに保存できていません（この端末には残っています）',true);if(e?.code!=='revoked'&&e?.code!=='invalid_argument'){clearTimeout(tm);tm=setTimeout(flush,6000)}return}}));
+  if(!dirty.size&&!busy.size)say('保存しました');else if(!busy.size&&$('#st').className!=='bad')flush()}
+let drawn='';const wake=()=>{const b=JSON.stringify(S);sync();if(b!==JSON.stringify(S)||drawn!==day())refresh()};
+addEventListener('visibilitychange',()=>{document.hidden?flush():wake()});addEventListener('storage',e=>{if(e.key===LS)wake()});
+function wipe(){const w=S.meta?.wiped?.v;if(w)for(const d in S)if(d!=='meta'){for(const f in S[d])if(S[d][f].at<=w)delete S[d][f];if(!Object.keys(S[d]).length)delete S[d]}}
+function merge(snap){const seen=new Set();
+  for(const x of snap.docs){const r=x.data()?.f;if(!r)continue;seen.add(x.id);const L=S[x.id]??={};
+    for(const f in r)if(!L[f]||r[f].at>L[f].at)L[f]=JSON.parse(JSON.stringify(r[f]));
+    if(Object.keys(L).some(f=>!r[f]||L[f].at>r[f].at))dirty.add(x.id)}
+  wipe();if(!snap.metadata.fromCache){for(const d in S)if(!seen.has(d))dirty.add(d);const first=!synced;synced=true;for(const d of [...dirty])if(!S[d])dirty.delete(d);
+    if(first){say(dirty.size?'書いています':'保存先につながりました');if(!touched)start()}if(dirty.size)flush()}
+  local();refresh()}
+let waiting=!!window.claude?.use;
+async function connect(){if(!waiting){say('この端末だけに保存します');return}
+  say('保存先につないでいます');const slow=setTimeout(()=>say('保存先につながりません（この端末には残ります）',true),12000);
+  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&user&&await user.id();
+    if(!id){waiting=false;clearTimeout(slow);say('この端末だけに保存します',true);return}
+    if(uid&&uid!==id){S={};dirty.clear()}uid=id;local();col=db.collection('data/users/'+id);
+    col.onSnapshot(s=>{clearTimeout(slow);waiting=false;merge(s)},()=>{clearTimeout(slow);waiting=false;col=null;say('アカウントに保存できません（この端末には残ります）',true)})
+  }catch{waiting=false;clearTimeout(slow);say('この端末だけに保存します',true)}}
+
+/* ---- 取り出し ---- */
+const R=()=>'r'+(get('meta','round')||1)+'-';
+const D=n=>'d-'+day(n);
+const days=()=>Object.keys(S).filter(k=>k.startsWith('d-')).sort().reverse();
+const has=(d,re)=>Object.keys(S[d]||{}).some(f=>re.test(f)&&String(get(d,f)??'').trim()&&get(d,f)!==false);
+const A=(q,f='v')=>get(R()+q,f)||'';
+const me=()=>{const v=A('a8').trim().replace(/^私は[、,]?/,'').replace(/(な)?人間(だ|です)?。?$/,'$1');return v?`私は、${v}人間だ`:''};
+const deeds=d=>get(d,'deeds')||[];
+const since=()=>get('meta','from')||'0000';
+const done=q=>q.x==='deed'?days().some(d=>d.slice(2)>=since()&&deeds(d).length):q.x==='task'?days().some(d=>d.slice(2)>=since()&&has(d,/^t\d$/)):has(R()+q.id,/./);
+const lines=d=>[1,2,3].map(i=>({i,t:get(d,'t'+i)||'',c:get(d,'c'+i)||'',ok:!!get(d,'k'+i)}));
+
+/* ---- 部品 ---- */
+const fid=(d,f)=>'f-'+d+'-'+f;
+const area=(d,f,l,big)=>`<div class="fd"><label for="${fid(d,f)}">${esc(l||'ここに書く')}</label><textarea id="${fid(d,f)}" class="${big?'big':''}" data-d="${d}" data-f="${f}">${esc(get(d,f))}</textarea></div>`;
+const meBox=()=>me()?`<div class="me"><small>今日なりきる人</small>${esc(me())}</div>`:'';
+const tasks=(d,chk)=>lines(d).map(x=>`<div class="task">${chk?`<input type="checkbox" id="${fid(d,'k'+x.i)}" aria-label="${x.i}つめができた" data-d="${d}" data-f="k${x.i}" ${x.ok?'checked':''}>`:`<span>${x.i}</span>`}<textarea rows="1" id="${fid(d,'t'+x.i)}" aria-label="${x.i}つめの用事" class="${chk&&x.ok?'did':''}" data-d="${d}" data-f="t${x.i}">${esc(x.t)}</textarea><input type="time" id="${fid(d,'c'+x.i)}" aria-label="${x.i}つめの時間" data-d="${d}" data-f="c${x.i}" value="${esc(x.c)}"></div>`).join('');
+const deedBox=d=>`<form data-a="deed" class="fd"><label for="deed">できたこと</label><div class="pre"><input type="text" id="deed" autocomplete="off" enterkeyhint="done"><button class="p" style="flex:none">足す</button></div></form>${deeds(d).map((x,i)=>`<div class="deed"><span class="hand">${esc(x.t)}</span><button type="button" class="t" data-a="undeed" data-i="${i}" aria-label="「${esc(x.t)}」を消す">消す</button></div>`).join('')}`;
+const now=()=>{const t=new Date().toTimeString().slice(0,5);let i=0;HOUR.forEach((h,j)=>{if(h[0]<=t)i=j});return i};
+const hours=()=>`<h2>昼から夜の問い</h2><p class="sub">全部でなくて大丈夫。心に残った1つに答えます。</p>${HOUR.map((h,i)=>`<details ${i===now()?'open':''}><summary><small>${h[0]}</small>${esc(h[1])}</summary><div>${area(D(0),'h'+i,'答え')}</div></details>`).join('')}`;
+const bell=()=>`<h2>その時間に、問いを届ける</h2><p class="sub">ここを忘れると、いつもの一日に戻ります。カレンダー用のファイルを開くと、その時間に問いの通知が出ます。</p>${HOUR.map((h,i)=>`<label class="pick" for="bell${i}"><input type="checkbox" id="bell${i}" data-bell="${i}" ${(bells.has(i))?'checked':''}><span>${h[0]}　${esc(h[1])}</span></label>`).join('')}<div class="row" style="margin-top:14px"><select id="span" aria-label="いつまで" style="width:auto"><option value="1">1日だけ</option><option value="7">7日間</option><option value="30">30日間</option></select><button type="button" class="p" data-a="ics">カレンダーに入れる</button></div>`;
+const bells=new Set([0,3,5]);
+const flipBox=(q,f)=>q.flip&&A(q.flip[0],f)?`<div class="flip"><small>${q.flip[1]}</small>${esc(A(q.flip[0],f))}<b>この逆は？</b></div>`:'';
+const refText=q=>{const s=Q.find(x=>x.id===q);const t=s.f.map(f=>A(q,f[0])).filter(Boolean).join('\n');return t?`<details><summary><small>書いたもの</small>${esc(s.t)}</summary><div class="hand">${esc(t)}</div></details>`:''};
+
+const UA=navigator.userAgent,inApp=/ Line\/|FBA[NV]|Instagram|Slack|; wv\)/.test(UA)||(/iPhone|iPad/.test(UA)&&!/Safari\//.test(UA)&&!navigator.standalone);
+/* ---- 画面 ---- */
+const V={
+write(){const q=Q[step],d=R()+q.id,n=Q.filter(done).length;
+ const right=q.f.map(([f,l,b,k])=>flipBox(q,f)+(k==='me'?`<div class="fd"><label for="${fid(d,f)}">私は、</label><input type="text" id="${fid(d,f)}" data-d="${d}" data-f="${f}" value="${esc(get(d,f))}"><div class="lb" style="text-align:right;margin-top:4px">人間だ</div></div>`:area(d,f,l,b))).join('')
+  +(q.x==='deed'?deedBox(D(0)):q.x==='task'?`<p class="lb">${jp(day(1))}</p>`+tasks(D(1)):'');
+ return `<div class="ph">${P.map((p,i)=>{const s=Q.filter(x=>x.p===i);return `<button type="button" data-a="phase" data-i="${i}" ${q.p===i?'aria-current="step"':''}>${p}<small>${s.filter(done).length}／${s.length}</small></button>`}).join('')}</div>
+ ${n===0&&step===0?`${inApp?'<p class="me" style="font:inherit"><b>書く前に、SafariかChromeで開き直してください。</b>いまはアプリの中の画面です。ここで書いた言葉は、SafariやChromeには出てきません。画面のメニューから、ブラウザで開くものを選びます。</p>':''}<p class="sub"><b>書いた言葉はこの端末だけに残り、だれにも送られません。</b></p><p class="sub">今日一日で、${Q.length}の問いに答えます。朝にまとめて、昼に少し、夜に少し。きまりは2つ。<b>AIに答えを考えさせない。出てこなければ飛ばして、あとで戻る。</b></p>`:''}
+ <div class="q"><div><h1 tabindex="-1">${esc(q.t)}</h1><p>${esc(q.h)}</p>${q.e?`<p class="sub">たとえば：${esc(q.e)}</p>`:''}${q.me?meBox():''}${q.ref?refText(q.ref):''}</div>
+ <div>${right}<div class="row"><button type="button" class="p" data-a="next">${step===Q.length-1?'設計図を見る':'次の問いへ'}</button>${step?'<button type="button" class="t" data-a="prev">前へ戻る</button>':''}</div></div></div>
+ ${q.x==='hour'?`<section style="margin-top:30px">${bell()}</section><section>${hours()}</section>`:''}`},
+today(){const d=D(0),any=lines(d).some(x=>x.t),all=days().reduce((n,k)=>n+deeds(k).length,0);
+ const strip=Array.from({length:14},(_,i)=>{const k=day(i-13),n=deeds('d-'+k).length;return `<i class="${n?'':'z'}" style="height:${n?Math.min(100,n*20):6}%" title="${jp(k)} ${n}こ"></i>`}).join('');
+ return `<section><h1>${jp(day())}</h1>${meBox()||'<p>まだ「どんな人か」が決まっていません。「書く」の朝の8問めで決めると、ここに出ます。</p>'}</section>
+ <section><div class="q"><div><h2>今日の3つ</h2><p class="sub">${any?'終わったら、印をつけます。':'時間を決めて、3つまで。'}</p>${A('d3')?`<p class="sub">犠牲にしないもの：${esc(A('d3'))}</p>`:''}</div><div>${tasks(d,1)}</div></div></section>
+ <section>${hours()}</section>
+ <section><div class="q"><div><h2>今日できたこと</h2><p class="sub">${me()?'「'+esc(me())+'」の証拠になります。':'小さくて大丈夫。'}</p><div class="row"><span class="n">${all}</span><span>こ たまりました</span></div><div class="days" role="img" aria-label="この14日のできたことの数">${strip}</div><p class="sub">この14日間</p></div><div>${deedBox(d)}</div></div></section>
+ <section><div class="q"><div><h2>明日の3つ</h2><p class="sub">寝る前に決めておくと、朝に迷いません。</p>${A('d2','c')?`<p class="sub">今月やること：${esc(A('d2','c'))}</p>`:''}</div><div>${tasks(D(1))}</div></div></section>`},
+map(){const ed=(q)=>`<button type="button" data-a="go" data-q="${q}">直す</button>`,tx=(t,q)=>t?`<div class="hand">${esc(t)}</div>${ed(q)}`:`<p>まだ書いていません</p><button type="button" data-a="go" data-q="${q}">書く</button>`;
+ const td=lines(D(0)).some(x=>x.t)?0:1,T=lines(D(td)).filter(x=>x.t).map(x=>(x.c?x.c+'　':'')+x.t).join('\n');
+ const m=[['学ぶ','a'],['身につける','b'],['やる','c']].filter(x=>A('d2',x[1])).map(x=>x[0]+'：'+A('d2',x[1])).join('\n');
+ const at=Math.max(0,...['a','b','c'].map(f=>S[R()+'d2']?.[f]?.at||0)),old=at&&Date.now()-at>30*864e5;
+ return `<h1>私の設計図</h1><div class="map"><div class="id"><h2><small>理想の自分</small></h2>${tx(me(),'a8')}</div>
+ <div class="two"><div class="lose"><h2>絶対に送りたくない人生<small>こうなったら負け</small></h2>${tx(A('c2'),'c2')}</div><div class="win"><h2>つくっていく人生<small>こうなったら勝ち</small></h2>${tx(A('c3'),'c3')}</div></div>
+ <div class="steps"><div><h2>1年の目標<small>いちばん大きな任務</small></h2>${tx(A('d1'),'d1')}</div><div><h2>今月の山<small>今月たおすボス</small></h2>${old?'<p><b>決めてから30日たちました。次の山を決めましょう。</b></p>':''}${tx(m,'d2')}</div><div><h2>${td?'明日':'今日'}の3つ<small>毎日の任務</small></h2>${tx(T,'d4')}</div></div>
+ <div class="rule"><h2>犠牲にしないもの<small>この遊びのルール</small></h2>${tx(A('d3'),'d3')}</div></div>
+ <div class="row" style="margin-top:24px"><button type="button" data-a="copymap">設計図の文字を写す</button></div>`},
+log(){const ds=days().filter(d=>has(d,/^(h|t|deeds)/)),rs=[];for(let r=get('meta','round')||1;r>0;r--)rs.push(r);
+ return `<h1>記録</h1><section><h2>毎日</h2>${ds.length?ds.map(d=>`<details><summary>${jp(d.slice(2))} <small>できたこと ${deeds(d).length}こ</small></summary><div class="hand">${esc(dayText(d))}</div></details>`).join(''):'<p class="sub">「今日」の画面に書くと、ここに1日ずつたまります。</p>'}</section>
+ <section><h2>問いへの答え</h2>${rs.map(r=>`<details><summary>${r}回め</summary><div class="hand">${esc(roundText(r)||'まだ書いていません')}</div></details>`).join('')}</section>
+ <section><h2>写しと、やり直し</h2><p class="sub">もう一度はじめから答えても、前の回は「記録」に残ります。3か月に1回ほどがおすすめです。</p><div class="row"><button type="button" data-a="copyall">全部の文字を写す</button><button type="button" data-a="save">ファイルに残す</button><button type="button" data-a="ask" data-w="again">もう一度はじめから</button><button type="button" data-a="ask" data-w="erase">全部消す</button></div><div id="ask" style="margin-top:16px"></div></section>`}};
+const dayText=d=>[lines(d).filter(x=>x.t).map(x=>(x.ok?'できた　':'まだ　　')+(x.c?x.c+' ':'')+x.t).join('\n'),HOUR.map((h,i)=>get(d,'h'+i)?h[1]+'\n→ '+get(d,'h'+i):'').filter(Boolean).join('\n'),deeds(d).length?'できたこと\n'+deeds(d).map(x=>'・'+x.t).join('\n'):''].filter(Boolean).join('\n\n');
+const roundText=r=>Q.map(q=>{const a=q.f.map(f=>get('r'+r+'-'+q.id,f[0])?(f[1]?f[1]+'\n':'')+'→ '+get('r'+r+'-'+q.id,f[0]):'').filter(Boolean).join('\n');return a?'【'+q.t+'】\n'+a:''}).filter(Boolean).join('\n\n');
+const mapText=()=>[['理想の自分',me()],['絶対に送りたくない人生',A('c2')],['つくっていく人生',A('c3')],['1年の目標',A('d1')],['今月の山',['a','b','c'].map(f=>A('d2',f)).filter(Boolean).join('\n')],['犠牲にしないもの',A('d3')]].filter(x=>x[1]).map(x=>'【'+x[0]+'】\n'+x[1]).join('\n\n');
+const allText=()=>{const o=['自分と向き合う一日',mapText()];for(let r=get('meta','round')||1;r>0;r--)o.push('◆'+r+'回めの答え\n\n'+roundText(r));for(const d of days())if(dayText(d))o.push('◆'+jp(d.slice(2))+' '+d.slice(2,6)+'\n'+dayText(d));return o.join('\n\n')};
+
+/* ---- 空 ---- */
+const SKY=[['#ffe08a','#f0622d','#9cc98a','#4f9a5b','#00703c','#2e8548'],['#bfe6f2','#ffc928','#8ccb84','#3f9a55','#00703c','#2b7f43'],['#122a3f','#f5edc8','#1b4a45','#0d3a30','#04261b','#0a3327'],['#ffc4ad','#e8481c','#8fbf9a','#43905a','#00663a','#2a7a45']];
+function sky(){let p,t;if(view==='write'){p=Q[step].p;t=step/(Q.length-1)}else{const h=new Date().getHours()+new Date().getMinutes()/60;p=h<4||h>=18?2:h<11?0:1;t=p===2?.75:Math.min(1,Math.max(0,(h-5)/13))}
+ const c=SKY[p];['#k0','#sun','#k1','#k2','#k3','#k4'].forEach((s,i)=>$(s).style.fill=c[i]);$('#stars').style.opacity=p===2?1:0;
+ const b=$('.sky').getBoundingClientRect(),k=Math.max(b.width/1200,b.height/220),vw=b.width/k,vh=b.height/k,u=p===3?.2:t;
+ $('#sun').style.cx=(600+(u-.5)*vw*.62)+'px';$('#sun').style.cy=(220-vh+38+(1-Math.sin(Math.PI*(.12+u*.76)))*Math.min(70,Math.max(8,vh-130)))+'px'}
+addEventListener('resize',()=>view&&sky());
+
+const grow=()=>{if(!CSS.supports('field-sizing','content'))$$('textarea').forEach(e=>{if(e.offsetParent){e.style.height='auto';e.style.height=e.scrollHeight+3+'px'}})};document.addEventListener('toggle',grow,true);document.addEventListener('input',grow);
+function draw(top){const y=scrollY;drawn=day();$('#m').innerHTML=V[view]();grow();$$('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));sky();if(top){scrollTo(0,0)}else scrollTo(0,y)}
+function refresh(){const a=document.activeElement;if(!view)return;
+ if(a&&$('#m').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){$$('[data-d]').forEach(e=>{if(e===a)return;const v=get(e.dataset.d,e.dataset.f);if(e.type==='checkbox')e.checked=!!v;else if(e.value!==(v??''))e.value=v??''})}else if(!$('#ask')?.innerHTML)draw()}
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){const h=location.hash.slice(1);const v=V[h]?h:'';if(!v){start();return}view=v;draw(true)}
+function start(){const i=Q.findIndex(q=>!done(q));step=i<0?0:i;const h=location.hash.slice(1);view=V[h]?h:(i<0||lines(D(0)).some(x=>x.t)?'today':'write');draw(true)}
+const move=i=>{step=i;view='write';if(location.hash!=='#write')history.replaceState(null,'','#write');draw(true);$('h1').focus({preventScroll:true})};
+
+/* ---- 操作 ---- */
+let toastT;const toast=(t,undo)=>{const e=$('#toast');$('span',e).textContent=t;const b=$('button',e);b.hidden=!undo;b.onclick=()=>{undo?.();e.hidden=true};e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,6000)};
+const copy=async t=>{if(!t){toast('まだ写す文字がありません');return}try{await navigator.clipboard.writeText(t);toast('写しました')}catch{toast('写せませんでした。文字を選んで写してください')}};
+let dl=null;
+async function save(name,data){if(!dl){const u=URL.createObjectURL(new Blob([data],{type:name.endsWith('.ics')?'text/calendar':'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('ファイルを渡しました');return}try{await dl.save({filename:name,data});toast('ファイルを渡しました')}catch(e){if(e?.code!=='declined')toast('ファイルにできませんでした')}}
+const fold=l=>{let o='',n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
+function ics(n){const s=new Date(),p=x=>String(x).padStart(2,'0'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const ev=[...bells].sort().map(i=>{const [h,m]=HOUR[i][0].split(':').map(Number),d=new Date(s);if(h*60+m<=s.getHours()*60+s.getMinutes())d.setDate(d.getDate()+1);const b=ymd(d).replace(/-/g,'')+'T',z=new Date(2000,0,1,h,m+10),t=HOUR[i][1];
+  return ['BEGIN:VEVENT',`UID:jibun-${i}-${s.getTime()}@artifact`,'DTSTAMP:'+st,`DTSTART:${b}${p(h)}${p(m)}00`,`DTEND:${b}${p(z.getHours())}${p(z.getMinutes())}00`,...(n>1?['RRULE:FREQ=DAILY;COUNT='+n]:[]),'SUMMARY:'+t,'TRANSP:TRANSPARENT','CLASS:PRIVATE','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t,'TRIGGER:PT0M','END:VALARM','END:VEVENT']}).flat();
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//jibun//JA','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+const act={
+ next(){step<Q.length-1?move(step+1):go('map')},prev(){move(step-1)},
+ phase(e){const i=+e.dataset.i,s=Q.map((q,j)=>[q,j]).filter(x=>x[0].p===i);move((s.find(x=>!done(x[0]))||s[0])[1])},
+ go(e){move(Q.findIndex(q=>q.id===e.dataset.q))},
+ undeed(e){const d=D(0),old=deeds(d),i=+e.dataset.i;put(d,'deeds',old.filter((_,j)=>j!==i));draw();toast('消しました',()=>{const c=deeds(d).slice();c.splice(i,0,old[i]);put(d,'deeds',c);draw()})},
+ ics(){if(!bells.size){toast('届けてほしい問いを選んでください');return}save('問いの時間.ics',ics(+$('#span').value))},
+ copymap(){copy(mapText())},copyall(){copy(allText())},save(){save('自分と向き合う一日_'+day()+'.txt',allText())},
+ ask(e){const w=e.dataset.w;$('#ask').innerHTML=w==='again'?'<p><b>新しい回を始めますか？</b> 今の答えは「記録」に残り、「設計図」は新しい答えに入れかわります。</p><button type="button" class="p" data-a="again">始める</button> <button type="button" class="t" data-a="no">やめる</button>':'<p><b>書いた言葉を全部消しますか？</b> もとに戻せません。先に「ファイルに残す」で写しを取れます。</p><button type="button" class="p" data-a="erase">全部消す</button> <button type="button" class="t" data-a="no">やめる</button>'},
+ no(){$('#ask').innerHTML=''},
+ again(){put('meta','round',(get('meta','round')||1)+1);put('meta','from',day());$('#ask').innerHTML='';move(0)},
+ async erase(){const ids=Object.keys(S).filter(d=>d!=='meta'),t=Date.now();S={meta:{wiped:{v:t,at:t}}};dirty.clear();dirty.add('meta');try{localStorage.removeItem(LS)}catch{}local();$('#ask').innerHTML='';
+  if(col&&synced){try{await col.doc('meta').set({f:S.meta});dirty.delete('meta');for(const d of ids)await col.doc(d).delete();toast('全部消しました')}catch{toast('一部を消せませんでした。もう一度押してください')}}else toast('この端末の分を消しました');move(0)}};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act[b.dataset.a]?.(b)});
+document.addEventListener('submit',e=>{e.preventDefault();const i=$('#deed'),t=i.value.trim();if(!t)return;const d=D(0);put(d,'deeds',[...deeds(d),{t,at:Date.now()}]);draw();$('#deed').focus()});
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.bell){x.checked?bells.add(+x.dataset.bell):bells.delete(+x.dataset.bell);return}if(!x.dataset.d)return;put(x.dataset.d,x.dataset.f,x.type==='checkbox'?x.checked:x.value);if(x.type==='checkbox')x.nextElementSibling.classList.toggle('did',x.checked)});
+addEventListener('hashchange',route);
+const boot=d=>{if(d?.S&&!Object.keys(S).length)S=d.S;start();if(d&&Number.isInteger(d.step)&&Q[d.step]){step=d.step;touched=true;draw(true);const e=$('#deed');if(e&&d.deed)e.value=d.deed}connect();window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{})};
+window.claude?.hot?.snapshot?.(()=>({S,step,deed:$('#deed')?.value||''}));
+if(window.claude?.hot?.ready)claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script></body></html>
